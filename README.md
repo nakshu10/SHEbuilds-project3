@@ -112,6 +112,14 @@ The included [`render.yaml`](render.yaml) is a Render Blueprint for deploying th
 
 The actual live URL and public repository link depend on your GitHub/Render accounts and must be filled in after deployment. The milestone asks for 12 meaningful commits and Postman screenshots; build genuine commits as you work, and capture screenshots from your own successful API requests.
 
+## Screenshots
+
+<img width="1350" height="609" alt="image" src="https://github.com/user-attachments/assets/d14e0e3e-9370-4a8b-8586-202af20a0860" />
+<img width="1366" height="605" alt="image" src="https://github.com/user-attachments/assets/c83a7c51-d806-442b-89aa-95f1e321f38e" />
+<img width="880" height="205" alt="image" src="https://github.com/user-attachments/assets/8e760053-1820-4575-aaeb-0a4ace262cef" />
+<img width="1272" height="651" alt="image" src="https://github.com/user-attachments/assets/640d716b-f204-4fcf-ae1c-012d8b69a969" />
+
+
 ## AI usage note
 
 AI assistance was used to scaffold the project, implement the API and frontend, and prepare the documentation and Postman collection. Review the code and run the project so you can explain each part during your viva.
