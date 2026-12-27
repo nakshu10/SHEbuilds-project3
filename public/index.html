@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f6f7fb">
+    <meta name="description" content="Plan your work, stay focused, and keep every task moving.">
+    <title>Taskflow — Stay on top of it</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script src="/app.js" defer></script>
+  </head>
+  <body>
+    <div class="app-shell">
+      <aside class="sidebar">
+        <a class="brand" href="/" aria-label="Taskflow home">
+          <span class="brand-mark"><span></span><span></span><span></span><span></span></span>
+          <span>taskflow<span class="brand-period">.</span></span>
+        </a>
+        <div class="workspace-label">WORKSPACE</div>
+        <nav class="main-nav" aria-label="Main navigation">
+          <button class="nav-link active" id="allTasksNav" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+            <span>All tasks</span><span class="nav-count" id="navTaskCount">0</span>
+          </button>
+          <button class="nav-link" data-status-nav="Pending" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg><span>Upcoming</span>
+          </button>
+          <button class="nav-link" data-status-nav="In Progress" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 1 2.34 5.66"/><path d="M4 17v-5h5"/></svg><span>In progress</span>
+          </button>
+          <button class="nav-link" data-status-nav="Completed" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="m8 12 2.5 2.5L16 9"/></svg><span>Completed</span>
+          </button>
+        </nav>
+
+        <div class="sidebar-bottom">
+          <div class="sidebar-note">
+            <div class="note-spark">✳</div>
+            <strong>Little by little</strong>
+            <p>Big things get done one task at a time.</p>
+            <div class="note-decoration"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          </div>
+          <div class="profile">
+            <div class="avatar">S</div>
+            <div><strong>My workspace</strong><span>Personal plan</span></div>
+            <span class="profile-dots">···</span>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main-content">
+        <header class="topbar">
+          <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="breadcrumbCurrent">All tasks</strong></div>
+          <div class="topbar-actions">
+            <span class="today-label" id="todayLabel"></span>
+            <button class="icon-button mobile-menu" id="menuButton" type="button" aria-label="Toggle navigation">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+            </button>
+          </div>
+        </header>
+
+        <section class="page-heading">
+          <div>
+            <div class="eyebrow"><span class="eyebrow-line"></span> YOUR PERSONAL SPACE</div>
+            <h1>Make room for <span>what matters.</span></h1>
+            <p class="page-subtitle">A little structure goes a long way. What are we working on?</p>
+          </div>
+          <button class="primary-button" id="addTaskButton" type="button">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            <span>New task</span>
+          </button>
+        </section>
+
+        <section class="stats-grid" aria-label="Task summary">
+          <article class="stat-card stat-total">
+            <div class="stat-top"><span class="stat-label">Total tasks</span><span class="stat-icon icon-lilac"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5h11M8 12h11M8 19h11M4 5h.01M4 12h.01M4 19h.01"/></svg></span></div>
+            <div class="stat-number" id="totalCount">—</div><div class="stat-caption">things on your plate</div>
+            <div class="stat-line"><span></span></div>
+          </article>
+          <article class="stat-card stat-pending">
+            <div class="stat-top"><span class="stat-label">Up next</span><span class="stat-icon icon-peach"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8"/><path d="M12 7v5l3 2"/></svg></span></div>
+            <div class="stat-number" id="pendingCount">—</div><div class="stat-caption">waiting for your magic</div>
+            <div class="stat-line"><span></span></div>
+          </article>
+          <article class="stat-card stat-progress">
+            <div class="stat-top"><span class="stat-label">In motion</span><span class="stat-icon icon-blue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12a7 7 0 1 1 2 5"/><path d="M5 17v-5h5"/></svg></span></div>
+            <div class="stat-number" id="progressCount">—</div><div class="stat-caption">already underway</div>
+            <div class="stat-line"><span></span></div>
+          </article>
+          <article class="stat-card stat-completed">
+            <div class="stat-top"><span class="stat-label">All done</span><span class="stat-icon icon-green"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg></span></div>
+            <div class="stat-number" id="completedCount">—</div><div class="stat-caption">look at you go</div>
+            <div class="stat-line"><span></span></div>
+          </article>
+        </section>
+
+        <section class="tasks-section">
+          <div class="section-heading">
+            <div>
+              <div class="section-title-row"><h2 id="listTitle">Your tasks</h2><span class="result-pill" id="resultCount">0</span></div>
+              <p>Keep your focus on the next small win.</p>
+            </div>
+            <label class="search-box">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4 4"/></svg>
+              <input id="searchInput" type="search" placeholder="Find a task..." autocomplete="off" aria-label="Search tasks by title">
+              <kbd>/</kbd>
+            </label>
+          </div>
+
+          <div class="toolbar">
+            <div class="filter-group" aria-label="Filter tasks by status">
+              <button class="filter-chip selected" data-status="" type="button">Everything</button>
+              <button class="filter-chip" data-status="Pending" type="button">Pending</button>
+              <button class="filter-chip" data-status="In Progress" type="button">In progress</button>
+              <button class="filter-chip" data-status="Completed" type="button">Completed</button>
+            </div>
+            <div class="toolbar-right">
+              <label class="select-wrap"><span>Priority</span>
+                <select id="priorityFilter" aria-label="Filter by priority"><option value="">All</option><option>High</option><option>Medium</option><option>Low</option></select>
+              </label>
+              <label class="select-wrap sort-select"><span>Sort</span>
+                <select id="sortSelect" aria-label="Sort tasks"><option value="latest">Newest</option><option value="oldest">Oldest</option><option value="dueDate">Due date</option></select>
+              </label>
+            </div>
+          </div>
+
+          <div id="taskList" class="task-list" aria-live="polite">
+            <div class="loading-state"><span class="loader"></span><span>Getting your task space ready...</span></div>
+          </div>
+          <div class="pagination" id="pagination"></div>
+          <footer class="list-footer"><span>Made for your next little win <span class="footer-heart">♥</span></span><span id="connectionStatus" class="connection-status"><i></i> Connecting to your workspace</span></footer>
+        </section>
+      </main>
+    </div>
+
+    <div class="modal-backdrop" id="taskModal" hidden>
+      <section class="task-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+        <div class="modal-top">
+          <div class="modal-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></div>
+          <button class="icon-button close-modal" id="closeModalButton" type="button" aria-label="Close dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+        </div>
+        <div class="modal-heading"><div class="eyebrow"><span class="eyebrow-line"></span> MAKE IT HAPPEN</div><h2 id="modalTitle">A new little win</h2><p>Add a task to your list. You’ve got this.</p></div>
+        <form id="taskForm">
+          <label class="form-field"><span>Task name <b>*</b></span><input id="taskTitle" name="title" maxlength="160" placeholder="e.g. Plan the week ahead" required></label>
+          <label class="form-field"><span>A few details <em>optional</em></span><textarea id="taskDescription" name="description" rows="3" maxlength="2000" placeholder="Add a note to future-you..."></textarea></label>
+          <div class="form-row">
+            <label class="form-field"><span>Priority</span><select id="taskPriority" name="priority"><option>Low</option><option selected>Medium</option><option>High</option></select></label>
+            <label class="form-field"><span>Due date <em>optional</em></span><input id="taskDueDate" name="dueDate" type="date"></label>
+          </div>
+          <label class="form-field" id="statusField"><span>Status</span><select id="taskStatus" name="status"><option>Pending</option><option>In Progress</option><option>Completed</option></select></label>
+          <p class="form-error" id="formError" role="alert"></p>
+          <div class="modal-actions"><button class="secondary-button" id="cancelModalButton" type="button">Never mind</button><button class="primary-button" type="submit"><span id="submitLabel">Add to my list</span><span class="button-arrow">→</span></button></div>
+        </form>
+      </section>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  </body>
+</html>

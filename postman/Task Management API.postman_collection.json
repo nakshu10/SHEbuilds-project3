@@ -1,0 +1,116 @@
+{
+  "info": {
+    "_postman_id": "122f3135-cd61-4d1e-8e55-76f5a1d01903",
+    "name": "Task Management API",
+    "description": "CRUD, validation, filtering, sorting, pagination, and task summary requests for the Task Management System.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:5000" },
+    { "key": "taskId", "value": "" }
+  ],
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        {
+          "name": "Check server status",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/health" }
+        }
+      ]
+    },
+    {
+      "name": "Tasks",
+      "item": [
+        {
+          "name": "Create task",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "if (pm.response.code === 201) {",
+                  "  const response = pm.response.json();",
+                  "  pm.collectionVariables.set('taskId', response.data._id);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Complete Node.js Assignment\",\n  \"description\": \"Build a REST API using Express\",\n  \"priority\": \"High\",\n  \"status\": \"Pending\",\n  \"dueDate\": \"2026-12-30\"\n}"
+            },
+            "url": "{{baseUrl}}/api/tasks"
+          }
+        },
+        {
+          "name": "Get all tasks",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/tasks" }
+        },
+        {
+          "name": "Get task by ID",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/tasks/{{taskId}}" }
+        },
+        {
+          "name": "Update task",
+          "request": {
+            "method": "PATCH",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"status\": \"In Progress\",\n  \"priority\": \"Medium\"\n}" },
+            "url": "{{baseUrl}}/api/tasks/{{taskId}}"
+          }
+        },
+        {
+          "name": "Delete task",
+          "request": { "method": "DELETE", "header": [], "url": "{{baseUrl}}/api/tasks/{{taskId}}" }
+        },
+        {
+          "name": "Filter by status",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/tasks?status=Pending" }
+        },
+        {
+          "name": "Filter by priority",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/tasks?priority=High" }
+        },
+        {
+          "name": "Search by title",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/tasks?search=assignment" }
+        },
+        {
+          "name": "Sort by latest",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/tasks?sort=latest" }
+        },
+        {
+          "name": "Sort by due date with pagination",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/tasks?sort=dueDate&page=1&limit=5" }
+        },
+        {
+          "name": "Task summary",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/tasks/stats" }
+        },
+        {
+          "name": "Invalid task ID (400)",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/tasks/not-an-object-id" }
+        },
+        {
+          "name": "Missing task (404)",
+          "request": { "method": "GET", "header": [], "url": "{{baseUrl}}/api/tasks/000000000000000000000000" }
+        },
+        {
+          "name": "Invalid task input (400)",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "body": { "mode": "raw", "raw": "{\n  \"title\": \"\",\n  \"priority\": \"Urgent\"\n}" },
+            "url": "{{baseUrl}}/api/tasks"
+          }
+        }
+      ]
+    }
+  ]
+}
